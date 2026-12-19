@@ -15,6 +15,13 @@ class Status extends Model
     protected $fillable = [
         'name',
         'description',
+        'sort_order',
+        'is_final',
+    ];
+
+    protected $casts = [
+        'sort_order' => 'integer',
+        'is_final' => 'boolean',
     ];
 
     public function purchaseRequests(): HasMany

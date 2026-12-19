@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Vendor extends Model
 {
@@ -22,11 +23,31 @@ class Vendor extends Model
         'state',
         'postcode',
         'country',
+        'registration_no',
+        'tax_registration_no',
+        'vendor_category',
+        'contact_person',
+        'website',
+        'bank_name',
+        'bank_account_no',
+        'bank_account_name',
+        'user_id',
+        'status',
+        'verified_by',
+        'verified_at',
+        'rejection_reason',
+    ];
+
+    // Bank account number is encrypted at rest and never sent to the browser by default
+    protected $hidden = [
+        'bank_account_no',
     ];
 
     protected $casts = [
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
+        'bank_account_no' => 'encrypted',
+        'verified_at' => 'datetime',
     ];
 
     public function purchaseOrders(): HasMany
@@ -89,5 +110,45 @@ class Vendor extends Model
         ];
 
         return $countries[$this->country] ?? $this->country;
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function documents(): HasMany
+    {
+        return $this->hasMany(VendorDocument::class);
+    }
+
+    public function invitations(): HasMany
+    {
+        return $this->hasMany(TenderInvitation::class);
+    }
+
+    public function invoices(): HasMany
+    {
+        return $this->hasMany(Invoice::class);
+    }
+
+    public function evaluations(): HasMany
+    {
+        return $this->hasMany(VendorEvaluation::class);
+    }
+
+    public function supplierScores(): HasMany
+    {
+        return $this->hasMany(SupplierScore::class);
+    }
+
+    public function verifier(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'verified_by');
+    }
+
+    public function scopeVerified($query)
+    {
+        return $query->where('status', 'Verified');
     }
 }

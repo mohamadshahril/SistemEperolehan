@@ -7,6 +7,8 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
 
 class PurchaseRequest extends Model
 {
@@ -29,6 +31,11 @@ class PurchaseRequest extends Model
         'approval_remarks',
         'approved_by',
         'approved_at',
+        'budget_id',
+        'required_date',
+        'budget_check_status',
+        'budget_checked_at',
+        'current_approval_level',
     ];
 
 
@@ -36,6 +43,8 @@ class PurchaseRequest extends Model
         'submitted_at' => 'datetime',
         'approved_at' => 'datetime',
         'budget' => 'decimal:2',
+        'required_date' => 'date',
+        'budget_checked_at' => 'datetime',
     ];
 
     /**
@@ -208,5 +217,31 @@ class PurchaseRequest extends Model
             $purchaseRequest->items()->delete();
         });
 
+    }
+
+    public function location(): BelongsTo
+    {
+        return $this->belongsTo(Location::class, 'location_iso_code', 'location_iso_code');
+    }
+
+    /** Budget line charged (named budgetAllocation because "budget" is the amount column). */
+    public function budgetAllocation(): BelongsTo
+    {
+        return $this->belongsTo(Budget::class, 'budget_id');
+    }
+
+    public function approvals(): MorphMany
+    {
+        return $this->morphMany(Approval::class, 'approvable')->orderBy('sequence');
+    }
+
+    public function tenders(): HasMany
+    {
+        return $this->hasMany(Tender::class);
+    }
+
+    public function purchaseOrders(): HasMany
+    {
+        return $this->hasMany(PurchaseOrder::class);
     }
 }

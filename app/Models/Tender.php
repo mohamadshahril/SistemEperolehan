@@ -25,6 +25,12 @@ class Tender extends Model
         'created_by',
         'awarded_bid_id',
         'awarded_at',
+        'procurement_method',
+        'purchase_request_id',
+        'type_procurement_id',
+        'location_iso_code',
+        'award_justification',
+        'awarded_by',
     ];
 
     protected $casts = [
@@ -115,5 +121,35 @@ class Tender extends Model
         }
 
         return "{$prefix}-{$newNumber}";
+    }
+
+    public function purchaseRequest(): BelongsTo
+    {
+        return $this->belongsTo(PurchaseRequest::class);
+    }
+
+    public function typeProcurement(): BelongsTo
+    {
+        return $this->belongsTo(TypeProcurement::class);
+    }
+
+    public function items(): HasMany
+    {
+        return $this->hasMany(TenderItem::class);
+    }
+
+    public function invitations(): HasMany
+    {
+        return $this->hasMany(TenderInvitation::class);
+    }
+
+    public function recommendations(): HasMany
+    {
+        return $this->hasMany(SupplierRecommendation::class)->orderBy('rank');
+    }
+
+    public function awardedBy(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'awarded_by');
     }
 }

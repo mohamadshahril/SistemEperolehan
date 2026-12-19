@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Fortify\TwoFactorAuthenticatable;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class User extends Authenticatable
 {
@@ -30,6 +31,10 @@ class User extends Authenticatable
         'ic_no',
         'staff_id',
         'location_iso_code',
+        'designation',
+        'phone',
+        'is_active',
+        'last_login_at',
     ];
 
     /**
@@ -54,7 +59,9 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
-            'two_factor_confirmed_at' => 'datetime'
+            'two_factor_confirmed_at' => 'datetime',
+            'is_active' => 'boolean',
+            'last_login_at' => 'datetime',
         ];
     }
 
@@ -136,5 +143,40 @@ class User extends Authenticatable
     public function isAdmin(): bool
     {
         return $this->hasRole('Admin');
+    }
+
+    public function location(): BelongsTo
+    {
+        return $this->belongsTo(Location::class, 'location_iso_code', 'location_iso_code');
+    }
+
+    public function additionalLocations(): HasMany
+    {
+        return $this->hasMany(UserLocation::class, 'staff_id', 'staff_id');
+    }
+
+    public function vendor(): HasOne
+    {
+        return $this->hasOne(Vendor::class);
+    }
+
+    public function assignedApprovals(): HasMany
+    {
+        return $this->hasMany(Approval::class, 'approver_id');
+    }
+
+    public function delegationsGiven(): HasMany
+    {
+        return $this->hasMany(ApprovalDelegation::class, 'delegator_id');
+    }
+
+    public function delegationsReceived(): HasMany
+    {
+        return $this->hasMany(ApprovalDelegation::class, 'delegate_id');
+    }
+
+    public function isSupplier(): bool
+    {
+        return $this->hasRole('Supplier');
     }
 }

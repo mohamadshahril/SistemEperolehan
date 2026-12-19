@@ -61,5 +61,30 @@ return [
             ['name' => 'view tender bids', 'description' => 'View tender bids list and details'],
             ['name' => 'manage tender bids', 'description' => 'Create, update and delete tender bids'],
         ],
+        'Budgets' => [
+            ['name' => 'view budgets', 'description' => 'View budget allocations and utilisation'],
+            ['name' => 'manage budgets', 'description' => 'Allocate and adjust budgets for each unit'],
+        ],
+        'Approval Workflow' => [
+            ['name' => 'delegate approvals', 'description' => 'Delegate approval authority to another user'],
+            ['name' => 'approve purchase orders', 'description' => 'Approve high-value purchase orders'],
+            ['name' => 'manage approval matrix', 'description' => 'Configure approval levels and amount limits'],
+        ],
+        'Suppliers' => [
+            ['name' => 'verify vendors', 'description' => 'Verify or reject supplier registrations'],
+            ['name' => 'evaluate vendors', 'description' => 'Evaluate supplier performance'],
+            ['name' => 'access supplier portal', 'description' => 'Submit quotations and invoices as a supplier'],
+        ],
+        'Invoices & Payments' => [
+            ['name' => 'view invoices', 'description' => 'View supplier invoices'],
+            ['name' => 'match invoices', 'description' => 'Perform three-way matching of invoices'],
+            ['name' => 'view payments', 'description' => 'View payments'],
+            ['name' => 'manage payments', 'description' => 'Approve and record payments'],
+        ],
+        'Reports & Audit' => [
+            ['name' => 'view reports', 'description' => 'Generate and export procurement reports'],
+            ['name' => 'view audit trail', 'description' => 'View the audit log of user actions'],
+            ['name' => 'view ai insights', 'description' => 'View forecasts, anomalies and supplier scores'],
+        ],
     ],
 ];

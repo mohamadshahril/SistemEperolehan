@@ -16,7 +16,8 @@ class PurchaseRequestSeeder extends Seeder
             $schema = DB::getSchemaBuilder();
             if ($schema->hasTable('users') && $schema->hasTable('purchase_requests')) {
                 // Iterate all users and ensure each has at least one purchase request
-                User::query()->chunkById(100, function ($users) {
+                // Only AIM staff raise requisitions; supplier portal accounts have no staff_id
+                User::query()->whereNotNull('staff_id')->chunkById(100, function ($users) {
                     foreach ($users as $user) {
                         // Skip if this user already has a purchase request (idempotent behavior)
                         $exists = PurchaseRequest::query()
@@ -38,7 +39,8 @@ class PurchaseRequestSeeder extends Seeder
                 });
             }
         } catch (\Throwable $e) {
-            // Silently skip if migrations are not ready
+            // Fail loudly: a silent skip hides foreign key errors
+            throw $e;
         }
     }
 }
