@@ -50,7 +50,8 @@ class UserFactory extends Factory
             'staff_id' => $this->generateStaffId(),
 
             // Use a sensible default if none could be determined
-            'location_iso_code' => $locationIso ?? 'MY-01',
+            // Null when no locations are seeded (e.g. in tests), so the foreign key holds
+            'location_iso_code' => $locationIso,
         ];
     }
 

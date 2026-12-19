@@ -65,7 +65,8 @@ class PurchaseOrderSeeder extends Seeder
                 }
             }
         } catch (\Throwable $e) {
-            // Ignore if tables not migrated yet
+            // Fail loudly: a silent skip hides foreign key errors
+            throw $e;
         }
     }
 }

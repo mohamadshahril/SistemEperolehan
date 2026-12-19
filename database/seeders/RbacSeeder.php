@@ -75,6 +75,38 @@ class RbacSeeder extends Seeder
                 $permissionIdsByName['award tenders'] ?? null,
                 $permissionIdsByName['view tender bids'] ?? null,
                 $permissionIdsByName['manage tender bids'] ?? null,
+                $permissionIdsByName['verify vendors'] ?? null,
+                $permissionIdsByName['evaluate vendors'] ?? null,
+                $permissionIdsByName['view ai insights'] ?? null,
+            ],
+            // Approver levels used by the approval matrix (Branch -> Territory -> HQ)
+            'Branch Manager' => self::approverPermissions($permissionIdsByName),
+            'Territory Manager' => self::approverPermissions($permissionIdsByName),
+            'HQ Management' => array_merge(self::approverPermissions($permissionIdsByName), [
+                $permissionIdsByName['approve purchase orders'] ?? null,
+            ]),
+            'Finance Officer' => [
+                $permissionIdsByName['view budgets'] ?? null,
+                $permissionIdsByName['manage budgets'] ?? null,
+                $permissionIdsByName['view purchase orders'] ?? null,
+                $permissionIdsByName['view delivery orders'] ?? null,
+                $permissionIdsByName['view invoices'] ?? null,
+                $permissionIdsByName['match invoices'] ?? null,
+                $permissionIdsByName['view payments'] ?? null,
+                $permissionIdsByName['manage payments'] ?? null,
+                $permissionIdsByName['view reports'] ?? null,
+                $permissionIdsByName['view ai insights'] ?? null,
+            ],
+            'Supplier' => [
+                $permissionIdsByName['access supplier portal'] ?? null,
+            ],
+            'Auditor' => [
+                $permissionIdsByName['view audit trail'] ?? null,
+                $permissionIdsByName['view reports'] ?? null,
+                $permissionIdsByName['view purchase orders'] ?? null,
+                $permissionIdsByName['view invoices'] ?? null,
+                $permissionIdsByName['view payments'] ?? null,
+                $permissionIdsByName['view budgets'] ?? null,
             ],
         ];
 
@@ -99,6 +131,12 @@ class RbacSeeder extends Seeder
             'manager@example.com' => 'Manager',
             'staff@example.com' => 'Staff',
             'procurement@example.com' => 'Procurement Officer',
+            'branch.manager@example.com' => 'Branch Manager',
+            'territory.manager@example.com' => 'Territory Manager',
+            'hq.management@example.com' => 'HQ Management',
+            'finance@example.com' => 'Finance Officer',
+            'auditor@example.com' => 'Auditor',
+            'supplier@example.com' => 'Supplier',
         ];
 
         foreach ($userRoleMappings as $email => $roleName) {
@@ -109,5 +147,18 @@ class RbacSeeder extends Seeder
                 $user->roles()->syncWithoutDetaching([$role->id]);
             }
         }
+    }
+
+    /** Permissions shared by every approver level. */
+    private static function approverPermissions(array $ids): array
+    {
+        return [
+            $ids['view approvals'] ?? null,
+            $ids['approve purchase requests'] ?? null,
+            $ids['reject purchase requests'] ?? null,
+            $ids['delegate approvals'] ?? null,
+            $ids['view budgets'] ?? null,
+            $ids['view reports'] ?? null,
+        ];
     }
 }

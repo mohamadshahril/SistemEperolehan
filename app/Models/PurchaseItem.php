@@ -21,6 +21,7 @@ class PurchaseItem extends Model
         'quantity',
         'unit_price',
         'total_price',
+        'item_id',
     ];
 
     protected $casts = [
@@ -43,7 +44,7 @@ class PurchaseItem extends Model
     public function itemUnit()
     {
         // local key `unit` references ItemUnit `code`
-        return $this->belongsTo(ItemUnit::class, 'unit', 'code');
+        return $this->belongsTo(ItemUnit::class, 'unit', 'unit_code');
     }
 
     /**
@@ -56,5 +57,10 @@ class PurchaseItem extends Model
                 $item->total_price = $item->unit_price * $item->quantity;
             }
         });
+    }
+
+    public function item()
+    {
+        return $this->belongsTo(Item::class);
     }
 }

@@ -19,12 +19,19 @@ class DatabaseSeeder extends Seeder
             StatusSeeder::class,
             ReferenceSeeder::class,
             ItemUnitSeeder::class,
+            ItemCatalogueSeeder::class,
         ]);
 
         // Users, Roles & Permissions
         $this->call([
             UserSeeder::class,
             RbacSeeder::class,
+        ]);
+
+        // Budgets and approval rules (need locations, users and roles)
+        $this->call([
+            BudgetSeeder::class,
+            ApprovalMatrixSeeder::class,
         ]);
 
         // Seed purchase requests via dedicated seeder (kept small and safe to re-run)
@@ -41,6 +48,11 @@ class DatabaseSeeder extends Seeder
         // Seed delivery orders
         $this->call([
             DeliveryOrderSeeder::class,
+        ]);
+
+        // One complete procure-to-pay example across all the new tables
+        $this->call([
+            ProcurementFlowSeeder::class,
         ]);
 
     }

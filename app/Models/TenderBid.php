@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class TenderBid extends Model
 {
@@ -22,6 +23,14 @@ class TenderBid extends Model
         'status',
         'notes',
         'submitted_at',
+        'validity_until',
+        'technical_score',
+        'financial_score',
+        'total_score',
+        'rank',
+        'evaluation_remarks',
+        'evaluated_by',
+        'evaluated_at',
     ];
 
     protected $casts = [
@@ -30,6 +39,12 @@ class TenderBid extends Model
         'submitted_at' => 'datetime',
         'created_at' => 'datetime',
         'updated_at' => 'datetime',
+        'validity_until' => 'date',
+        'technical_score' => 'decimal:2',
+        'financial_score' => 'decimal:2',
+        'total_score' => 'decimal:2',
+        'rank' => 'integer',
+        'evaluated_at' => 'datetime',
     ];
 
     /**
@@ -132,5 +147,15 @@ class TenderBid extends Model
     public function markAsWithdrawn(): void
     {
         $this->update(['status' => 'Withdrawn']);
+    }
+
+    public function items(): HasMany
+    {
+        return $this->hasMany(TenderBidItem::class);
+    }
+
+    public function evaluator(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'evaluated_by');
     }
 }

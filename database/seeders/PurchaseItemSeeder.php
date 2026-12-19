@@ -65,7 +65,8 @@ class PurchaseItemSeeder extends Seeder
                     }
                 });
         } catch (\Throwable $e) {
-            // Silently skip if anything goes wrong during early development
+            // Fail loudly: a silent skip hides foreign key errors
+            throw $e;
         }
     }
 }
